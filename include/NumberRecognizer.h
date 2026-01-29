@@ -5,7 +5,7 @@
 class NumberRecognizer {
 public:
     //构造函数
-    NumberRecognizer();
+    NumberRecognizer(const std::string& templateDir = "templates");
     //输入装甲板roi，识别装甲板上的数字
     std::string recognize(const cv::Mat& roi);
 private:

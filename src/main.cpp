@@ -23,7 +23,7 @@ int main(){
         if(frame.empty()) break;
 
         std::vector<cv::RotatedRect> bars = detector.detect(frame);
-        std::vector<Armor> armors = matcher.match(bars);
+        std::vector<Armor> armors = matcher.match(frame, bars);
 
         //绘制灯条
         for(const auto& bar : bars){

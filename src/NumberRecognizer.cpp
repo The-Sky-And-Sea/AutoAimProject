@@ -1,6 +1,6 @@
 #include"NumberRecognizer.h"
 
-NumberRecognizer::NumberRecognizer(const std::string& templateDir =  "doc"){
+NumberRecognizer::NumberRecognizer(const std::string& templateDir = "doc"){
     std::vector<int> validNumbers = {1, 2, 3, 4, 7};
     //加载数字模板图片
     for(int num : validNumbers){
@@ -36,7 +36,7 @@ cv::Mat NumberRecognizer::preprocessROI(const cv::Mat& roi){
     }
     //二值化
     cv::Mat binary;
-    cv::threshold(gray, binary, 0 , 255, cv::THRESH_BINARY);
+    cv::threshold(gray, binary, 0 , 255, cv::THRESH_BINARY | cv::THRESH_OTSU);
 
     return binary;
 }

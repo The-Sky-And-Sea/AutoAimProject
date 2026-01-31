@@ -1,10 +1,10 @@
 #include"NumberRecognizer.h"
 
-NumberRecognizer::NumberRecognizer(const std::string& templateDir = "doc"){
+NumberRecognizer::NumberRecognizer(const std::string& templateDir){
     std::vector<int> validNumbers = {1, 2, 3, 4, 7};
     //加载数字模板图片
     for(int num : validNumbers){
-        std::string fileName = templateDir + "/" + std::to_string(num) + ".png";
+        std::string fileName = "../" + templateDir + "/" + std::to_string(num) + ".png";
         cv::Mat tmpl = cv::imread(fileName, cv::IMREAD_GRAYSCALE);
         //防止img这个文件夹中无图片
         if(tmpl.empty()){
@@ -55,6 +55,8 @@ std::string NumberRecognizer::recognize(const cv::Mat& roi){
         //取出模板图片
         const cv::Mat& tmpl = templates[i];
 
+        //确保ROI >= 模板
+        if(processedROI.rows < tmpl.rows || processedROI.cols < tmpl.cols) continue;
         cv::Mat result;
         //模板匹配
         cv::matchTemplate(processedROI, tmpl, result, cv::TM_CCOEFF_NORMED);

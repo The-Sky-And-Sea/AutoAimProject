@@ -6,9 +6,10 @@
 
 int main(){
     std::string enemyColor = "blue";
-    std::string videoPath = "./doc/test01.avi";
+    std::string videoPath = "../doc/test01.avi";
 
     cv::VideoCapture cap(videoPath);
+
     if(!cap.isOpened()){
         std::cout << "Error: Cannot open video"<< videoPath << std::endl;
         return -1;
@@ -35,7 +36,8 @@ int main(){
         }
         //识别数字
         for(const auto& armor : armors){
-            std::string num = recognizer.recognize(frame(armor.roi));
+            if(armor.roi.empty()) continue;
+            std::string num = recognizer.recognize(armor.roi);
             if(!num.empty()){
                 cv::putText(frame, num, armor.center,
                             cv::FONT_HERSHEY_SIMPLEX, 1.0,
@@ -43,10 +45,13 @@ int main(){
             }
             cv::putText(frame, "Frame rate: 100", cv::Point(20, 20), cv::FONT_HERSHEY_DUPLEX, 0.75, cv::Scalar(255, 0 , 240),1.5);
         }
+        cv::namedWindow("Auto Aim - Press ESC to exit", cv::WINDOW_FREERATIO);
         cv::imshow("Auto Aim - Press ESC to exit", frame);
         if (cv::waitKey(10) == 27) break; // ESC 退出
     }
 
     cv::destroyAllWindows();
+    //cmake .. -G "MinGW Makefiles"
     return 0;
+    
 }

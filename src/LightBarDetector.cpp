@@ -13,11 +13,16 @@ cv::Mat LightBarDetector::preprocess(const cv::Mat& frame){
     cv::GaussianBlur(frame, blur, cv::Size(5, 5), 0);
 
     //颜色检测
-    cv::Mat mask;
-    cv::Scalar lower(20, 40, 20);
-    cv::Scalar upper(250, 140, 250);
+    cv::Mat HSV, mask;
+    cv::cvtColor(blur, HSV, cv::COLOR_BGR2HSV);
+    cv::Scalar lower(0, 13, 60);
+    cv::Scalar upper(15, 200, 255);
 
-    cv::inRange(frame, lower, upper, mask);
+    //cv::Scalar lower(0, 13, 60);
+    //cv::Scalar upper(15, 180, 255);
+
+    cv::inRange(HSV, lower, upper, mask);
+    /*
     //BGR图片三颜色通道分离
     std::vector<cv::Mat> channels;
     cv::split(frame, channels);
@@ -27,13 +32,12 @@ cv::Mat LightBarDetector::preprocess(const cv::Mat& frame){
     else{
         gray = channels[0];//B通道
     }
+    */
     
-    cv::Mat combined;
-    cv::bitwise_and(gray, mask, combined);
 
     //灰度图二值化
     //待二值化的图像gray，二值化后的图像binary，二值化阈值（默认100），二值化过程最大值，二值化方法
-    cv::threshold(gray, binary, binaryThreshold, 255, cv::THRESH_BINARY);
+    cv::threshold(mask, binary, binaryThreshold, 255, cv::THRESH_BINARY);
     //形态学操作，黑帽运算(闭运算，平滑轮廓)，等效于dilute和Erode
     cv::morphologyEx(binary, binary, cv::MORPH_CLOSE, cv::getStructuringElement(cv::MORPH_RECT, {5, 5}));
 

@@ -1,4 +1,5 @@
 #include"ArmorMatcher.h"
+#include<cmath>
 
 bool ArmorMatcher::isPair(const cv::RotatedRect& left, const cv::RotatedRect& right, 
                 const cv::Mat& frame, cv::Mat& outroi, bool& islarge){
@@ -9,11 +10,11 @@ bool ArmorMatcher::isPair(const cv::RotatedRect& left, const cv::RotatedRect& ri
     float hL = std::max(left.size.width, left.size.height);
     float hR = std::max(right.size.width, right.size.height);
     float avgH = (hL + hR) * 0.5f;
-    float dist = cv::norm(cR - cL);
+    float dist = sqrt((cR.x - cL.x) * (cR.x - cL.x) + (cR.y - cL.y) * (cR.y - cL.y));
 
     if (calcAngleDiff(left.angle, right.angle) > 10) return false;
     if (dist < 2.2f * avgH || dist > 4.2f * avgH) return false;
-    if (dist > 3.6f * avgH) islarge = true;
+    if (dist > 3.8f * avgH) islarge = true;
 
     // 构造四角点（简化版：假设灯条竖直）
     cv::Point2f dir = cR - cL;

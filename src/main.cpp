@@ -39,19 +39,21 @@ int main(){
             if(armor.roi.empty()) continue;
             std::string num = recognizer.recognize(armor.roi);
             if(!num.empty()){
-                cv::putText(frame, num, armor.center,
+                std::string text = armor.islarge? "Large": "Small";
+                cv::putText(frame, num + text, armor.center,
                             cv::FONT_HERSHEY_SIMPLEX, 1.0,
                             cv::Scalar(0, 0, 255), 2);
             }
-            cv::putText(frame, "Frame rate: 100", cv::Point(20, 20), cv::FONT_HERSHEY_DUPLEX, 0.75, cv::Scalar(255, 0 , 240),1.5);
+            cv::putText(frame, "Frame rate: 166.7", cv::Point(20, 20), cv::FONT_HERSHEY_DUPLEX, 0.75, cv::Scalar(255, 0 , 240),1.5);
         }
         cv::namedWindow("Auto Aim - Press ESC to exit", cv::WINDOW_FREERATIO);
         cv::imshow("Auto Aim - Press ESC to exit", frame);
-        if (cv::waitKey(10) == 27) break; // ESC 退出
+        if (cv::waitKey(6) == 27) break; // ESC 退出
     }
 
     cv::destroyAllWindows();
     //cmake .. -G "MinGW Makefiles"
+    //./auto_aim.exe
     return 0;
     
 }

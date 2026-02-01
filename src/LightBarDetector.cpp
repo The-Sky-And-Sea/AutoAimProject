@@ -8,7 +8,6 @@ LightBarDetector::LightBarDetector(const std::string& EnemyColor):enemyColor(Ene
 cv::Mat LightBarDetector::preprocess(const cv::Mat& frame){
     cv::Mat blur, gray, binary;//滤波图像，灰度图像，二值化图像
 
-    
     //高斯滤波
     cv::GaussianBlur(frame, blur, cv::Size(5, 5), 0);
 
@@ -61,7 +60,7 @@ bool LightBarDetector::isValidBar(const cv::RotatedRect& rect){
     //旋转角度
     float angle = rect.angle;
     //图片中灯条矩形应该最小大于30像素面积，小于10000，旋转角度应该不超过30度
-    return ratio > 2 && area > 100 && area < 10000 && 
+    return ratio > 2 && ratio < 5 && area > 100 && area < 10000 && 
             (std::abs(angle) < 15 || std::abs(angle) > 85);
     
 }

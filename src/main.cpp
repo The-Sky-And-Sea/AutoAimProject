@@ -10,11 +10,13 @@ int main(){
 
     cv::VideoCapture cap(videoPath);
 
+    //如果视频打不开
     if(!cap.isOpened()){
         std::cout << "Error: Cannot open video"<< videoPath << std::endl;
         return -1;
     }
     
+    //初始化
     LightBarDetector detector(enemyColor);
     ArmorMatcher matcher;
     NumberRecognizer recognizer;
@@ -42,7 +44,7 @@ int main(){
                 std::string text = armor.islarge? "Large": "Small";
                 cv::putText(frame, num + text, armor.center,
                             cv::FONT_HERSHEY_SIMPLEX, 1.0,
-                            cv::Scalar(0, 0, 255), 2);
+                            cv::Scalar(0, 0, 255), 1);
             }
             cv::putText(frame, "Frame rate: 166.7", cv::Point(20, 20), cv::FONT_HERSHEY_DUPLEX, 0.75, cv::Scalar(255, 0 , 240),1.5);
         }
